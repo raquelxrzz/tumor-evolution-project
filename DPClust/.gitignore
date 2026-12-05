@@ -1,0 +1,6 @@
+*.err
+*.out
+*.zip
+inst/example/output/
+output/
+inst/extdata/our_data/
