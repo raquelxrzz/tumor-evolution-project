@@ -71,6 +71,14 @@ min.cna.size = 100 # Minim size in 10kb for a CNA event to be included
 options(rgl.useNULL=TRUE) 
 suppressMessages(library(DPClust))
 
+cat("\n--- DEBUG DPCLUST ---\n")
+cat("Paquete:", system.file(package="DPClust"), "\n")
+
+f <- get("log.f.of.y", envir=asNamespace("DPClust"))
+print(grep("class\\(kappa1\\)|is.null\\(dim\\(kappa1\\)\\)", deparse(body(f)), value=TRUE))
+
+cat("--- END DEBUG ---\n\n")
+
 #####################################################################################
 # Process input
 #####################################################################################
