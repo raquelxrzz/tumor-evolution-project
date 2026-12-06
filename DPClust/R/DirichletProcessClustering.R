@@ -482,7 +482,12 @@ writeStandardFinalOutput = function(clustering, dataset, most.similar.mut, outfi
       # remove clusters that are too small
       clusterids_to_remove = clustering$cluster.locations[clusters_to_remove,1]
       new_cluster.locations = clustering$cluster.locations[!clustering$cluster.locations[,1] %in% clusterids_to_remove,,drop=F]
+     # new_all.assignment.likelihoods = clustering$all.assignment.likelihoods[,!clusters_to_remove, drop=F]
+      if (is.matrix(clustering$all.assignment.likelihoods)) {
       new_all.assignment.likelihoods = clustering$all.assignment.likelihoods[,!clusters_to_remove, drop=F]
+      } else {
+      new_all.assignment.likelihoods = clustering$all.assignment.likelihoods
+      }
       new_best.assignment.likelihoods = clustering$best.assignment.likelihoods
       new_best.node.assignments = clustering$best.node.assignments
       # reset best likelihoods and hard assignments for mutations assigned to the removed cluster(s)
