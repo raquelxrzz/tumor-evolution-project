@@ -573,8 +573,9 @@ writeStandardFinalOutput = function(clustering, dataset, most.similar.mut, outfi
   # Write out the final mutation-cluster probabilities with all mutations spiked in
   ########################################################################
   # if (!is.null(clustering$all.assignment.likelihoods) & !is.na(clustering$all.assignment.likelihoods)) {
-  if ("all.assignment.likelihoods" %in% names(clustering)) {
-    # Fetch and drop all columns that have just zeroes
+  if ("all.assignment.likelihoods" %in% names(clustering) &&
+    is.matrix(clustering$all.assignment.likelihoods)) {
+# Fetch and drop all columns that have just zeroes
     cols_all_zero = which(sapply(1:ncol(clustering$all.assignment.likelihoods), function(i) { max(clustering$all.assignment.likelihoods[,i])==0 }))
     if (length(cols_all_zero)!=0) {
       all_assignment_likelihoods = clustering$all.assignment.likelihoods[,-cols_all_zero, drop=F]
@@ -634,7 +635,8 @@ writeStandardFinalOutput = function(clustering, dataset, most.similar.mut, outfi
     write.table(cndata, file=paste(outfiles.prefix, "_bestCNAassignments.txt", sep=""), quote=F, row.names=F, sep="\t")
     
     # if (!is.null(clustering$all.assignment.likelihoods) & !is.na(clustering$all.assignment.likelihoods)) {
-    if ("all.assignment.likelihoods" %in% names(clustering)) {
+    if ("all.assignment.likelihoods" %in% names(clustering) &&
+       	is.matrix(clustering$all.assignment.likelihoods)) {
       cna_assignment_likelihoods = get_cnas_cluster_probs(dataset$cndata, all_assignment_likelihoods[dataset$mutationType=="CNA",], colnames(all_assignment_likelihoods))
       write.table(cna_assignment_likelihoods, file=paste(outfiles.prefix, "_cnaClusterLikelihoods.bed", sep=""), quote=F, row.names=F, sep="\t")
     }
